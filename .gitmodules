@@ -1,0 +1,4 @@
+[submodule "external/RomulanLib"]
+	branch = main
+	path = external/RomulanLib
+	url = https://github.com/SAE-Geneve/RomulanLib.git

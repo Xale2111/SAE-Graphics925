@@ -1,0 +1,120 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 2,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "description": "Ninja Multi-Config (required: `import std` does not work with the Visual Studio generator, and all of RomulanLib is modules) with the vcpkg toolchain from $env{VCPKG_ROOT}. One configuration per preset and one build tree per preset: cmake-build-<preset>.",
+      "generator": "Ninja Multi-Config",
+      "binaryDir": "${sourceDir}/cmake-build-${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+    },
+    {
+      "name": "windows",
+      "hidden": true,
+      "inherits": "base",
+      "description": "MSVC from the environment: CLion's Visual Studio toolchain, or a 'x64 Native Tools Command Prompt for VS'.",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-windows",
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "cfg-debug",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CONFIGURATION_TYPES": "Debug",
+        "ENABLE_PROFILER": "OFF"
+      }
+    },
+    {
+      "name": "cfg-release",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CONFIGURATION_TYPES": "Release",
+        "ENABLE_PROFILER": "OFF"
+      }
+    },
+    {
+      "name": "cfg-profiling",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CONFIGURATION_TYPES": "RelWithDebInfo",
+        "ENABLE_PROFILER": "ON"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "description": "Debug build with validation layers. Use this one by default.",
+      "inherits": [
+        "windows",
+        "cfg-debug"
+      ]
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "description": "Optimized build.",
+      "inherits": [
+        "windows",
+        "cfg-release"
+      ]
+    },
+    {
+      "name": "profiling",
+      "displayName": "Profiling",
+      "description": "RelWithDebInfo with the Tracy profiler (on demand: connect the Tracy viewer while the program runs).",
+      "inherits": [
+        "windows",
+        "cfg-profiling"
+      ]
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "configurePreset": "debug",
+      "configuration": "Debug",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "configurePreset": "release",
+      "configuration": "Release",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "profiling",
+      "displayName": "Profiling",
+      "configurePreset": "profiling",
+      "configuration": "RelWithDebInfo",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+cmake-build-*/
+CMakeUserPresets.json
+vcpkg_installed/
+.idea/
+.vs/
+imgui.ini
+screenshots/
+out/
+# Machine-local notes for AI agents (see AGENTS.md)
+CLAUDE.local.md
+.claude/settings.local.json

@@ -1,0 +1,16 @@
+# Google C++ style: 2-space indent, LF. See docs/STYLE.md.
+root = true
+
+[*]
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cppm,cpp,h,hpp,slang}]
+indent_style = space
+indent_size = 2
+max_line_length = 80
+
+[{CMakeLists.txt,*.cmake}]
+indent_style = space
+indent_size = 4

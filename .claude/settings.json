@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmake --preset *)",
+      "Bash(cmake --build *)",
+      "Bash(cmake-build-debug/Debug/samples.exe *)",
+      "Bash(cmake-build-release/Release/samples.exe *)",
+      "Bash(clang-format *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "deny": [
+      "Edit(external/RomulanLib/**)",
+      "Write(external/RomulanLib/**)"
+    ]
+  }
+}
