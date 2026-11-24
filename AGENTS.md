@@ -129,7 +129,8 @@ PascalCase types and functions, snake_case variables, `member_` for class
 members, `kConstant`. A summary comment at the top of every file. No
 exceptions. Modules, not headers: a sample is `export module samples.<id>;`
 with its interface first and `module :private;` before the implementation.
-Run `clang-format -i` on the files you touched.
+`import std;` (never `std.compat`), so C library names take `std::`:
+`std::uint32_t`, `std::size_t`. Run `clang-format -i` on the files you touched.
 
 ## Good and bad interactions
 
