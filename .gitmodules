@@ -2,3 +2,7 @@
 	branch = main
 	path = external/RomulanLib
 	url = https://github.com/SAE-Geneve/RomulanLib.git
+[submodule "external/GPR925_EngineLib"]
+	path = external/GPR925_EngineLib
+	url = https://github.com/SAE-Geneve/GPR925_EngineLib.git
+	branch = main

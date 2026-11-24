@@ -46,14 +46,24 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIG>")
 # helpers used below.
 add_subdirectory(external/RomulanLib)
 
+# GPR925_EngineLib (external/GPR925_EngineLib, a git submodule): the course's
+# header-only maths library, target EngineLib (vectors, matrices, fixed point).
+add_subdirectory(external/GPR925_EngineLib)
+
 # ---------------------------------------------------------------------------
 # The samples program
 # ---------------------------------------------------------------------------
 add_executable(samples src/main.cpp)
 
 # romulan::renderer brings everything else with it: Vulkan, SDL3, GLM, VMA,
-# ImGui.
-target_link_libraries(samples PRIVATE romulan::renderer)
+# ImGui. EngineLib is the maths library.
+target_link_libraries(samples PRIVATE romulan::renderer EngineLib)
+
+# Warnings at /W4, and a warning is an error (/WX). Fix the warning, do not
+# silence it. Third-party headers (vcpkg, RomulanLib's externals/) are left
+# out; RomulanLib's modules are checked too, since they are compiled with
+# these flags when a sample imports them.
+romulan_enable_warnings(samples)
 
 # Every sample folder under samples/: its .cppm modules and its .slang shaders.
 #   samples/<id>/*.cppm   -> compiled into `samples`

@@ -44,6 +44,9 @@ Do not:
   suspected cause). Work around it in the sample only if the student agrees.
 - Hide validation errors: no disabling the validation layer, no filtering
   messages, no `// NOLINT` to silence a real problem.
+- Hide compiler warnings: the build is `/W4 /WX` (`romulan_enable_warnings`).
+  No `#pragma warning(disable ...)`, no lowering the level or removing `/WX`.
+  Fix the code, and explain the warning to the student.
 - Add dependencies (vcpkg, FetchContent, new submodules). RomulanLib's
   `vcpkg.json` is the only manifest. Ask the teacher instead.
 - Generate a whole graded assignment from its statement. If the student
@@ -60,6 +63,10 @@ Do not:
   `src/sample.cppm`. The frame loop is `RunSample()` in `src/engine.cppm`,
   and acquire/submit/present are in `src/renderer.cppm`
   (`RendererPreUpdate`, `RendererSwapWindow`).
+- `external/GPR925_EngineLib/`: a maths library (`Vector2/3`, `Matrix2/3`,
+  fixed point, solvers; headers in `source/include/`), CMake target
+  `EngineLib`, linked into `samples`. A git submodule: changes to it go to
+  https://github.com/SAE-Geneve/GPR925_EngineLib, not to this repository.
 - `assets/`: copied to `<build>/data/` at build time.
 
 ### The Sample contract
