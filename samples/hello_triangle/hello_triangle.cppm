@@ -19,21 +19,26 @@
 export module samples.hello_triangle;
 
 import std;
-import vulkan;
+
 import imgui;
-import romulan.sample;   // romulan::Sample
-import romulan.common;   // CheckError()
-import romulan.window;   // GetDriver(), GetSwapchain()
-import romulan.engine;   // ShaderPath()
-import romulan.renderer; // GetDefaultSwapchainPass()
-import romulan.pipeline; // SetDefaultDynamicState(), BindGraphicsShaders()
+import vulkan;
+
 import core.file_system; // LoadFile()
-import core.logger;
+import core.logger;      // LogError()
+
+import romulan.common;   // CheckError()
+import romulan.engine;   // ShaderPath()
+import romulan.pipeline; // SetDefaultDynamicState(), BindGraphicsShaders()
+import romulan.renderer; // GetDefaultSwapchainPass()
+import romulan.sample;   // romulan::Sample
+import romulan.window;   // GetDriver(), GetSwapchain()
 
 // ===== Interface =====
 
 export namespace samples {
 
+// Draws one hard-coded triangle (no vertex buffer) with a vertex and a
+// fragment shader object, and lets the user pick the clear colour in ImGui.
 class HelloTriangle final : public romulan::Sample {
  public:
   void Begin() override;
@@ -140,19 +145,23 @@ void HelloTriangle::Draw(vk::CommandBuffer cmd) {
   cmd.setDepthTestEnable(vk::False);  // one triangle: nothing to sort
   cmd.setDepthWriteEnable(vk::False);
   const vk::Bool32 blend_enable = vk::False;  // overwrite, no transparency
-  cmd.setColorBlendEnableEXT(0, 1, &blend_enable);
+  cmd.setColorBlendEnableEXT(/*firstAttachment=*/0, /*attachmentCount=*/1,
+                             &blend_enable);
   const vk::ColorComponentFlags write_mask =
       vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG |
       vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA;
-  cmd.setColorWriteMaskEXT(0, 1, &write_mask);
+  cmd.setColorWriteMaskEXT(/*firstAttachment=*/0, /*attachmentCount=*/1,
+                           &write_mask);
   // No vertex buffer: the vertex shader makes the positions from the vertex
   // index (SV_VulkanVertexID). So there is no vertex input to describe.
-  cmd.setVertexInputEXT(0, nullptr, 0, nullptr);
+  cmd.setVertexInputEXT(/*vertexBindingDescriptionCount=*/0, nullptr,
+                        /*vertexAttributeDescriptionCount=*/0, nullptr);
 
   // 3. The draw: 3 vertices, 1 instance, starting at vertex 0 and instance 0.
   // The vertex shader runs 3 times (vertex index 0, 1, 2), the rasterizer
   // fills the triangle, and the fragment shader colours every pixel in it.
-  cmd.draw(3, 1, 0, 0);
+  cmd.draw(/*vertexCount=*/3, /*instanceCount=*/1, /*firstVertex=*/0,
+           /*firstInstance=*/0);
 }
 
 void HelloTriangle::OnGui() {

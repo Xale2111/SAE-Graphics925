@@ -1,4 +1,4 @@
-// main.cpp - the list of samples. Add one line per sample here, then run:
+// main.cc - the list of samples. Add one line per sample here, then run:
 // the browser shows them all.
 
 import std;

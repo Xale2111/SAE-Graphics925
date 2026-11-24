@@ -55,8 +55,8 @@ Do not:
 
 ## The project
 
-- `src/main.cpp`: the list of samples (`SampleRegistry::Add<T>`).
-- `samples/<id>/`: one folder per sample. `<id>.cppm` is a C++20 module
+- `src/main.cc`: the list of samples (`SampleRegistry::Add<T>`).
+- `samples/<id>/`: one folder per sample. `<id>.cppm` is a C++ module
   (`export module samples.<id>;`) holding a class derived from
   `romulan::Sample`. Its `.slang` shaders sit in the same folder.
 - `external/RomulanLib/`: the framework (read-only). The Sample API is
@@ -92,7 +92,8 @@ draws ImGui, transitions the image to PRESENT_SRC, submits and presents.
   `cmd.setXxx`). Bind shaders with `romulan::BindGraphicsShaders`.
 - **Dynamic rendering** (`vkCmdBeginRendering`), **synchronization2**.
 - **Descriptor heap** (`VK_EXT_descriptor_heap`), no descriptor sets:
-  shader objects are created with `vk::ShaderCreateFlagBitsEXT::eDescriptorHeap`.
+  shader objects are created with
+  `vk::ShaderCreateFlagBitsEXT::eDescriptorHeap`.
   Per-draw data goes through `romulan::PushData(cmd, struct)` (at most 256
   bytes). Bigger data goes in buffers, reached by **buffer device address**.
 - **vulkan-hpp** (`vk::`, `vk::raii::`) built with `VULKAN_HPP_NO_EXCEPTIONS`
@@ -131,13 +132,35 @@ check a change. **Done means**: it builds, the run exits 0, the console has
 
 ## Conventions
 
-Google C++ style (`.clang-format`, 80 columns), as in RomulanLib:
-PascalCase types and functions, snake_case variables, `member_` for class
-members, `kConstant`. A summary comment at the top of every file. No
-exceptions. Modules, not headers: a sample is `export module samples.<id>;`
-with its interface first and `module :private;` before the implementation.
-`import std;` (never `std.compat`), so C library names take `std::`:
-`std::uint32_t`, `std::size_t`. Run `clang-format -i` on the files you touched.
+C++23. Google C++ style
+(https://google.github.io/styleguide/cppguide.html), as in RomulanLib; its
+`external/RomulanLib/docs/STYLE.md` says how it applies to modules and Slang
+and lists the deviations.
+
+- Naming: PascalCase types and functions, snake_case variables and
+  parameters, `member_` for class data members, `kConstant`. Acronyms are
+  words (`StartRpc`, not `StartRPC`), except in Slang semantic structs
+  (`VSOutput`). Names from vulkan-hpp, ImGui, SDL keep their spelling.
+- Files: `.cc` for a source file, `.cppm` for a module, snake_case names. A
+  summary comment at the top of every file, and a comment on every exported
+  class.
+- Modules, not headers: a sample is `export module samples.<id>;` with its
+  interface first and `module :private;` before the implementation. Imports
+  in groups separated by a blank line: `std`, then third-party (`vulkan`,
+  `imgui`), then `core.*`, then `romulan.*`, then `samples.*`.
+- `import std;` (never `std.compat`), so C library names take `std::`:
+  `std::uint32_t`, `std::size_t`.
+- Literal arguments whose meaning is not obvious get the parameter name:
+  `cmd.draw(/*vertexCount=*/3, /*instanceCount=*/1, ...)`.
+- TODOs name an owner: `// TODO(student): ...`. No `using namespace`.
+- No exceptions.
+- Formatting: run `clang-format -i` on the C++ files you touched (`.cc`,
+  `.cppm`), never on `.slang` files: clang-format misreads Slang's
+  attributes and return semantics and breaks the file. Format Slang by hand
+  to the same rules (2 spaces, 80 columns, `{` on the line of the
+  declaration).
+- `.clang-tidy` holds the naming rules, but clang-tidy cannot read modules
+  built by MSVC, so it does not run on this build. Check names by eye.
 
 ## Good and bad interactions
 

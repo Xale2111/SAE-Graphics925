@@ -1,8 +1,9 @@
 # Google C++ style (https://google.github.io/styleguide/cppguide.html).
-# See docs/STYLE.md for how it maps onto C++20 modules and Slang.
+# See external/RomulanLib/docs/STYLE.md for how it maps onto C++23 modules.
+# C++ files only (.cc, .cppm): clang-format breaks Slang, format .slang by hand.
 BasedOnStyle: Google
 Language: Cpp
-Standard: c++20
+Standard: Latest  # C++23; clang-format has no c++23 value
 ColumnLimit: 80
 DerivePointerAlignment: false
 PointerAlignment: Left

@@ -2,7 +2,7 @@
 #
 # RomulanLib (external/RomulanLib, a git submodule) owns the window, the Vulkan
 # device, the swapchain, the frame loop and ImGui. You write samples under
-# samples/<id>/ and list them in src/main.cpp. Update RomulanLib with
+# samples/<id>/ and list them in src/main.cc. Update RomulanLib with
 #
 #     git submodule update --remote external/RomulanLib
 #
@@ -15,7 +15,7 @@ cmake_minimum_required(VERSION 4.2)
 # THESE MUST COME BEFORE project().
 # ---------------------------------------------------------------------------
 
-# RomulanLib is built from C++20 modules and uses `import std`, which CMake only
+# RomulanLib is built from C++23 modules and uses `import std`, which CMake only
 # enables if this is set before the CXX language is enabled -- and project()
 # enables it. Below project(), every module fails with "could not find module
 # 'std'".
@@ -53,7 +53,7 @@ add_subdirectory(external/GPR925_EngineLib)
 # ---------------------------------------------------------------------------
 # The samples program
 # ---------------------------------------------------------------------------
-add_executable(samples src/main.cpp)
+add_executable(samples src/main.cc)
 
 # romulan::renderer brings everything else with it: Vulkan, SDL3, GLM, VMA,
 # ImGui. EngineLib is the maths library.
@@ -69,7 +69,8 @@ romulan_enable_warnings(samples)
 #   samples/<id>/*.cppm   -> compiled into `samples`
 #   samples/<id>/*.slang  -> <build>/data/shaders/<id>/<file>.<Entry>.spv
 # A new folder or file is picked up by the next build. Extra slangc options go
-# in SLANG_FLAGS, e.g. romulan_add_samples(samples SLANG_FLAGS -capability spvRayQueryKHR)
+# in SLANG_FLAGS, e.g.
+#   romulan_add_samples(samples SLANG_FLAGS -capability spvRayQueryKHR)
 romulan_add_samples(samples)
 
 # Copy assets/ to <build>/data/.

@@ -15,6 +15,8 @@ static const float2 kPositions[3] = {float2(0.0, -0.5), float2(0.5, 0.5),
 static const float3 kColors[3] = {float3(1.0, 0.0, 0.0), float3(0.0, 1.0, 0.0),
                                   float3(0.0, 0.0, 1.0)};
 
+// VSOutput keeps the HLSL/Slang spelling of a stage-output struct (VS = vertex
+// shader), a documented exception to the "acronyms are words" rule.
 // What the vertex shader hands to the rasterizer, and what the fragment shader
 // receives after interpolation. One struct for both sides keeps them in step.
 struct VSOutput {
@@ -25,8 +27,7 @@ struct VSOutput {
 // SV_VulkanVertexID is the Vulkan vertex index: 0, 1, 2 for the three vertices.
 // (Plain SV_VertexID would subtract the draw's firstVertex, HLSL-style, and
 // needs a device feature the engine does not enable.)
-[shader("vertex")] VSOutput VertexMain(
-    uint vertex_index : SV_VulkanVertexID) {
+[shader("vertex")] VSOutput VertexMain(uint vertex_index : SV_VulkanVertexID) {
   VSOutput output;
   output.position = float4(kPositions[vertex_index], 0.0, 1.0);
   output.color = kColors[vertex_index];
@@ -34,8 +35,6 @@ struct VSOutput {
 }
 
 // SV_Target is colour attachment 0.
-[shader("fragment")] float4 FragmentMain(
-    VSOutput input) : SV_Target
-{
+[shader("fragment")] float4 FragmentMain(VSOutput input) : SV_Target {
   return float4(input.color, 1.0);
 }

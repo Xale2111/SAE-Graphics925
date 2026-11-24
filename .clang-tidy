@@ -1,17 +1,19 @@
-# Google C++ style checks. See docs/STYLE.md; run with tools/style/tidy.sh.
+# Google C++ style checks (external/RomulanLib/docs/STYLE.md).
+#
+# Reference only for now: clang-tidy cannot read the C++ modules MSVC builds
+# (it stops at the first `import`), so these rules run only on a build made
+# by clang with the same LLVM version as clang-tidy. AGENTS.md says the same.
 Checks: >
   -*,
   google-*,
-  -google-readability-todo,
-  -google-build-using-namespace,
   -google-objc-*,
   readability-identifier-naming,
   readability-braces-around-statements,
   modernize-use-nullptr
 WarningsAsErrors: ''
-# Our sources only: no warnings from vcpkg or externals/ headers.
-HeaderFilterRegex: '/(common|core|main|templates|tools/ltc_fit)/'
-ExcludeHeaderFilterRegex: '/(externals|vcpkg_installed|sharc)/'
+# This repository's sources only: not RomulanLib, EngineLib or vcpkg.
+HeaderFilterRegex: '/(src|samples)/'
+ExcludeHeaderFilterRegex: '/(external|vcpkg_installed)/'
 CheckOptions:
   readability-identifier-naming.NamespaceCase: lower_case
   readability-identifier-naming.ClassCase: CamelCase
@@ -30,8 +32,8 @@ CheckOptions:
   readability-identifier-naming.MethodIgnoredRegexp: '^(set_)?[a-z][a-z0-9_]*$'
   readability-identifier-naming.VariableCase: lower_case
   readability-identifier-naming.ParameterCase: lower_case
-  # Module-scope engine state is named like class data members (docs/STYLE.md,
-  # deviation 1): a parameter or local can never take its name.
+  # Module-scope state is named like class data members (RomulanLib's
+  # docs/STYLE.md, deviation 1): a parameter or local can never take its name.
   readability-identifier-naming.GlobalVariableCase: lower_case
   readability-identifier-naming.GlobalVariableSuffix: _
   readability-identifier-naming.MemberCase: lower_case
