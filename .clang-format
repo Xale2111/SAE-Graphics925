@@ -1,0 +1,28 @@
+# Google C++ style (https://google.github.io/styleguide/cppguide.html).
+# See external/RomulanLib/docs/STYLE.md for how it maps onto C++23 modules.
+# C++ files only (.cc, .cppm): clang-format breaks Slang, format .slang by hand.
+BasedOnStyle: Google
+Language: Cpp
+Standard: Latest  # C++23; clang-format has no c++23 value
+ColumnLimit: 80
+DerivePointerAlignment: false
+PointerAlignment: Left
+InsertBraces: true
+IncludeBlocks: Regroup
+IncludeCategories:
+  # C system headers, then C++ standard library, then other libraries, then
+  # this project's headers (Google include order).
+  - Regex: '^<[a-z0-9_]+\.h>$'
+    Priority: 1
+    CaseSensitive: true
+  - Regex: '^<[a-z0-9_]+>$'
+    Priority: 2
+    CaseSensitive: true
+  - Regex: '^<'
+    Priority: 3
+  - Regex: '^"'
+    Priority: 4
+---
+# Vendored sources keep their own layout.
+Language: Json
+DisableFormat: true
