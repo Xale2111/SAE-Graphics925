@@ -230,7 +230,7 @@ void HelloTexturedQuad::Draw(vk::CommandBuffer cmd) {
       },
     {
       .location = 1, .binding = 0,
-        .format = vk::Format::eR32G32B32Sfloat,
+        .format = vk::Format::eR32G32Sfloat,
         .offset = sizeof(glm::vec2)//offsetof(Vertex, color),
     }
     }
