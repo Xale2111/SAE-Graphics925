@@ -10,6 +10,8 @@ import samples.hello_quad;
 import samples.hexagon;
 import samples.pentagon;
 import samples.hello_textured_quad;
+import samples.cube_2d;
+import samples.textured_cube_2d;
 
 int main(int argc, char** argv) {
   romulan::SampleRegistry registry;
@@ -52,10 +54,22 @@ int main(int argc, char** argv) {
     .description = "Drawing an pentagon with buffer",
     .course = "Course 2 - Shapes 2D",
 });
+  registry.Add<samples::Cube2d>({
+.id = "cube_2d",
+.title = "Cube in 2D",
+.description = "Drawing a Cube with 2d quads",
+.course = "Course 2 - Shapes 2D",
+});
   registry.Add<samples::HelloTexturedQuad>({
 .id = "hello_textured_quad",
 .title = "Hello Textured Quad",
 .description = "Drawing a quad with a texture",
+.course = "Course 2 - Texture",
+});
+  registry.Add<samples::TexturedCube2D>({
+.id = "textured_cube_2d",
+.title = "Textured Cube in 2D",
+.description = "Drawing a Cube with 2d quads with textures",
 .course = "Course 2 - Texture",
 });
 
