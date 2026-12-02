@@ -4,6 +4,12 @@
 import std;
 import romulan.sample;
 import samples.hello_triangle;
+import samples.hello_triangle_color;
+import samples.hello_triangle_buffer;
+import samples.hello_quad;
+import samples.hexagon;
+import samples.pentagon;
+import samples.hello_textured_quad;
 
 int main(int argc, char** argv) {
   romulan::SampleRegistry registry;
@@ -16,6 +22,42 @@ int main(int argc, char** argv) {
       .description = "Shader objects in the swapchain pass, no vertex buffer.",
       .course = "Course 1 - The render loop",
   });
+    registry.Add<samples::HelloTriangleColor>({
+      .id = "hello_triangle_color",
+      .title = "Hello Triangle Color",
+      .description = "Change the color of the triangle with ImGui",
+      .course = "Course 2 - Buffers, Shaders and Quad",
+  });
+  registry.Add<samples::HelloTriangleBuffer>({
+      .id = "hello_triangle_buffer",
+      .title = "Hello Triangle Buffer",
+      .description = "With vertex buffer.",
+      .course = "Course 2 - Buffers, Shaders and Quad",
+  });
+  registry.Add<samples::HelloQuad>({
+    .id = "hello_quad",
+    .title = "Hello Quad",
+    .description = "Drawing a quad with buffer",
+    .course = "Course 2 - Buffers, Shaders and Quad",
+});
+    registry.Add<samples::Hexagon>({
+    .id = "hexagon",
+    .title = "Hexagon",
+    .description = "Drawing an hexagon with buffer",
+    .course = "Course 2 - Shapes 2D",
+});
+      registry.Add<samples::Pentagon>({
+    .id = "pentagon",
+    .title = "Pentagon",
+    .description = "Drawing an pentagon with buffer",
+    .course = "Course 2 - Shapes 2D",
+});
+  registry.Add<samples::HelloTexturedQuad>({
+.id = "hello_textured_quad",
+.title = "Hello Textured Quad",
+.description = "Drawing a quad with a texture",
+.course = "Course 2 - Texture",
+});
 
   return romulan::RunSamples(argc, argv, registry, "Graphics925");
 }

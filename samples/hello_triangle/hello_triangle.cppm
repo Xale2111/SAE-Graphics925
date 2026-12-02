@@ -32,10 +32,12 @@ import romulan.pipeline; // SetDefaultDynamicState(), BindGraphicsShaders()
 import romulan.renderer; // GetDefaultSwapchainPass()
 import romulan.sample;   // romulan::Sample
 import romulan.window;   // GetDriver(), GetSwapchain()
+import glm;
 
 // ===== Interface =====
 
 export namespace samples {
+glm::vec3 shape_srgb_{1.0f};
 
 // Draws one hard-coded triangle (no vertex buffer) with a vertex and a
 // fragment shader object, and lets the user pick the clear colour in ImGui.
@@ -170,6 +172,7 @@ void HelloTriangle::OnGui() {
   // Change it here and the next frame clears to it.
   ImGui::ColorEdit3("Clear colour",
                     romulan::GetDefaultSwapchainPass().clear_color.data());
+  ImGui::ColorEdit3("Shape colour", &shape_srgb_[0]);
   ImGui::End();
 }
 
