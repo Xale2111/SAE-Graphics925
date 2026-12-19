@@ -12,6 +12,8 @@ import samples.pentagon;
 import samples.hello_textured_quad;
 import samples.cube_2d;
 import samples.textured_cube_2d;
+import samples.hello_cube;
+import samples.multiple_cubes;
 
 int main(int argc, char** argv) {
   romulan::SampleRegistry registry;
@@ -72,6 +74,17 @@ int main(int argc, char** argv) {
 .description = "Drawing a Cube with 2d quads with textures",
 .course = "Course 2 - Texture",
 });
-
+  registry.Add<samples::HelloCube>({
+.id = "hello_cube",
+.title = "First Cube in 3D",
+.description = "Drawing a Cube in 3D",
+.course = "Course 2 - 3D Cube",
+});
+  registry.Add<samples::MultipleCubes>({
+.id = "multiple_cubes",
+.title = "Two cubes",
+.description = "Drawing two cubes",
+.course = "Course 2 - 3D Cube",
+});
   return romulan::RunSamples(argc, argv, registry, "Graphics925");
 }
